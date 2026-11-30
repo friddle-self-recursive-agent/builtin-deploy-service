@@ -1,0 +1,11 @@
+# sha256 证据：本仓迁移文件 vs 主仓迁移前同源文件
+# source: core_system_workservice@9173403b1b3963b1fdc2faf742f5e606f6219068:deploy/
+# 校验：cd <本仓> && sha256sum -c MIGRATION.sha256
+161f756ff0f1460ee0381d45e4cfd651be7d18b2f47b1a0e6b1b97caad08944d  core-watchdog.sh
+276a93368b6765459278d0ab66265758d25bcc16921048e090072e821f92077d  gh-watch-run.sh
+d74fcae05996a5440fa6fa6232d2d056a409c9eb1f2c6c99bd106c45866b51f7  selfupdate_core.sh
+5dd22210a0c09afc5ad87a82370a23813a94bb828540afb3f63afe2c025d61e6  w5alive-declaration.yaml
+e7549f8a9d540f997fb69b8387bc62ee2686504d15593a6c7404e25c08c2497d  w5alive-heartbeat.sh
+59fce94d9f482e1a138dc7519f44ac3da731449596b8b1b8ace0206d97364aeb  w5alive-watchdog-probe.sh
+f8d39305ec480271fb72eb1aa81a85a3f0c8815a802f97a347a1279b00dbd4b7  web-dist-sync.md
+ff5d4848b58c60be2a8f4ebcf0ae5f6855344b590d783fa3dcaf8248549bbf2c  web-dist-sync.sh

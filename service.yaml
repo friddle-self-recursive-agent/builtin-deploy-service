@@ -1,0 +1,32 @@
+# service.yaml — builtin-deploy-service 标准导入清单
+
+apiVersion: biz/v1
+kind: SystemImport
+metadata:
+  name: builtin-deploy-service
+  displayName: builtin 部署服务落地脚本与运维声明
+  scope: builtin-deploy-system
+  revision: 1
+  domains: [platform]
+spec:
+  goal: 本机部署服务的落地/运维脚本与声明代码源：自更新换装+探针、看门狗/心跳、web dist 同步闸；安装本服务默认开启 devops-sre 页面（声明见 forkbind_contract.md）。
+  origin:
+    repo: friddle-self-recursive-agent/builtin-deploy-service
+    layout: standard               # 落地脚本+声明（docs/ 风格 markdown 与 shell 并列）
+    sourcePath: deploy             # 迁移前在主仓内的目录（逐字节迁移）
+  ownerRefs:
+    - {kind: ServiceDesc, name: builtin-deploy-system, repo: core_design, path: systems/builtin/deploy-system/system.yaml}
+    - {kind: Desc, name: deploy-system-desc, repo: core_design, path: systems/builtin/deploy-system/desc.md}
+    - {kind: Rule, name: deploy-design, repo: core_design, path: systems/builtin/deploy-system/deploy-design.md}
+    - {kind: Rule, name: forkbind-contract, repo: core_design, path: systems/builtin/deploy-system/forkbind_contract.md}
+    - {kind: ImplDoc, name: impl-deploy-system, repo: core_system_instance, path: impl/deploy-system.md}
+  deploy:
+    managedBy: deploy-system
+    runtime: standalone            # 独立脚本面，不随 core Go 二进制打包
+    lossyAllowed: false
+  docs:
+    - { path: README.md, docType: Desc, importance: 90, tags: [platform:origin] }
+    - { path: web-dist-sync.md, docType: Rule, importance: 85, tags: [platform:dist-sync] }
+    - { path: MIGRATION.md, docType: Rule, importance: 95, tags: [platform:migration] }
+  pages:
+    - { id: devops-sre, kind: native, section: sre, title: SRE 监控面, selfControlled: true, defaultOn: true }
