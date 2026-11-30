@@ -1,0 +1,25 @@
+---
+name: builtin-deploy-service
+docType: ServiceDesc
+scope: builtin
+labels: {domain: platform, origin: builtin-deploy-service}
+---
+# builtin-deploy-service —— 独立可安装的 system（本仓=落地脚本与运维声明源）
+
+本仓 `builtin-deploy-service` 补齐 System 声明：默认形态 builtin（`deploy/` 目录以 submodule 引入
+主仓；安装本服务默认开启 devops-sre 页面，声明见 `forkbind_contract.md`）。本仓 `service.yaml`
+（SystemImport）+ 本 `system.yaml`（ServiceDesc）=完整可安装清单；独立部署按
+`deploy.managedBy=deploy-system` 标准安装链。
+
+spec:
+  goalRef: service.yaml#spec.goal          # 本机部署服务的落地/运维脚本与声明代码源
+  descRef: README.md
+  docs:
+    - web-dist-sync.md                     # web dist 同步闸（md5+备份+重载+审计）
+    - MIGRATION.md
+    - MIGRATION.sha256
+  ops: []                                 # 落地脚本（shell）由 deploy-system 按声明编排，非 LLM 作业面
+  instances:
+    - name: local
+      agentRefs: [agent/dsh]
+status: {}
