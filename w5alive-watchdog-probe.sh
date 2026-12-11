@@ -2,7 +2,7 @@
 # w5alive-watchdog-probe.sh —— issue #81：watchdog 活性探针（判据替代共享 SESS 目录 mtime）。
 #
 # 只读 <root>/profiles/<profile>/loop-heartbeat.json：不给心跳文件 touch 新 mtime 的机会，
-# 不扫 ~/.dsh/sessions/--home-friddle--（挂死 service 会话的假活性正是从这里混进来的）。
+# 不扫 共享会话目录（挂死 service 会话的假活性正是从这里混进来的）。
 # 活 = 心跳内容 profile 匹配 ∧ seq 严格大于上次观测基线 ∧ at 未超阈值（缺省 2400s）；
 # 死 = 任一不满足（含文件缺席、损坏、seq 停更、时间倒退、未来时间伪造）。
 # 停滞段发 SessionStalled + ApprovalNeeded（dedup 语义键只含 profile，不含拍点），
@@ -15,10 +15,10 @@
 # 探针 alive=0 且无 headless 进程且无 .loop-hold 时才应 corectl loop 点火。
 set -u
 
-ROOT="${W5ALIVE_ROOT:-/home/friddle/.local/state/core-loop-alive}"
+ROOT="${W5ALIVE_ROOT:-${HOME:+$HOME/.local/state/core-loop-alive}}"
 PROFILE="${W5ALIVE_PROFILE:-core-headless}"
 THRESHOLD="${W5ALIVE_THRESHOLD:-2400}"
-CTL="${W5ALIVE_CTL:-/home/friddle/bin/corectl}"
+CTL="${W5ALIVE_CTL:-${HOME:+$HOME/bin/corectl}}"
 NOW_EPOCH="${W5ALIVE_NOW_EPOCH:-}"
 EMIT=1
 SUBJECT="${W5ALIVE_SUBJECT:-loop-alive-watchdog}"
@@ -44,7 +44,7 @@ if ! [[ "$PROFILE" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$ ]] || [[ "$PROFILE" == *
   echo "非法 profile: $PROFILE" >&2; exit 2
 fi
 case "$ROOT" in
-  ""|/*) ;;
+  /*) ;;
   *) echo "root 须为绝对路径: $ROOT" >&2; exit 2 ;;
 esac
 case "$THRESHOLD" in

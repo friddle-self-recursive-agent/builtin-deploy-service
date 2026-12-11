@@ -3,18 +3,18 @@
 #
 # 契约（与 internal/patrol/w5alive.go 同源，禁止漂移）：
 #   * 路径 = <root>/profiles/<profile>/loop-heartbeat.json —— profile 隔离，绝不写共享
-#     ~/.dsh/sessions/--home-friddle--；目录 mtime / 文件 mtime 都不是活性证据；
+#     共享会话目录；目录 mtime / 文件 mtime 都不是活性证据；
 #   * 内容 = 单行 JSON：profile / seq（严格递增）/ at（UTC RFC3339）/ pid / note；
 #   * 先写同目录 .tmp，再 mv 原子 rename——读侧永不看到半截 JSON；
 #   * profile 白名单 [A-Za-z0-9][A-Za-z0-9_.-]{0,63} 且禁 ".."，防路径穿越冒充别的 profile。
 #
 # 用法：w5alive-heartbeat.sh [--root DIR] [--profile NAME] [--note TEXT]
-# 缺省：root=/home/friddle/.local/state/core-loop-alive profile=core-headless
+# 缺省：root=$HOME/.local/state/core-loop-alive profile=core-headless
 # 输出：path=<路径> seq=<序号> at=<UTC 时刻>（可由调用方追加到 loop.log 留痕）。
 # 环境变量 W5ALIVE_ROOT / W5ALIVE_PROFILE / W5ALIVE_NOTE 等价（命令行优先）。
 set -u
 
-ROOT="${W5ALIVE_ROOT:-/home/friddle/.local/state/core-loop-alive}"
+ROOT="${W5ALIVE_ROOT:-${HOME:+$HOME/.local/state/core-loop-alive}}"
 PROFILE="${W5ALIVE_PROFILE:-core-headless}"
 NOTE="${W5ALIVE_NOTE:-}"
 
@@ -37,7 +37,7 @@ if ! [[ "$PROFILE" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$ ]] || [[ "$PROFILE" == *
   exit 2
 fi
 case "$ROOT" in
-  ""|/*) ;;
+  /*) ;;
   *) echo "root 须为绝对路径（防相对路径漂移）: $ROOT" >&2; exit 2 ;;
 esac
 
