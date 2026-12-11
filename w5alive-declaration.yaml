@@ -13,7 +13,7 @@ spec:
   heartbeat:
     writer: deploy/w5alive-heartbeat.sh
     probe: deploy/w5alive-watchdog-probe.sh
-    root: /home/friddle/.local/state/core-loop-alive
+    root: "W5ALIVE_ROOT（缺省 $HOME/.local/state/core-loop-alive）"
     pathTemplate: "<root>/profiles/<profile>/loop-heartbeat.json"
     profileDefault: core-headless
     profileWhitelist: "[A-Za-z0-9][A-Za-z0-9_.-]{0,63}，禁 '..'，防跨 profile 路径穿越"
@@ -49,6 +49,6 @@ spec:
     content: "at/profile/alive/reason/seq/lastSeq/published——未发事件的缺口亦留痕"
   integration:
     fileBoundary: "core-watchdog.sh 属他人占用文件，本批次只新增 w5alive_* 文件，不直接改之"
-    watchdogHook: "watchdog 拍内先跑 deploy/w5alive-watchdog-probe.sh；alive=0 且无 'profile core-headless' 进程且无 /home/friddle/.loop-hold 时，才 corectl loop 点火"
+    watchdogHook: "watchdog 拍内先跑 deploy/w5alive-watchdog-probe.sh；alive=0 且无 'profile core-headless' 进程且无 $HOME/.loop-hold 时，才 corectl loop 点火"
     loopDedup: "点火 dedup 用稳定语义键 wd-loop-alive:<profile>（corectl 1min 窗口同源聚合），勿用 $(date +%s) 每拍唯一键"
     goServiceHook: "服务侧装配层可构造 patrol.NewAliveWatcher(root, profile, sch, bus, threshold) 并按拍调 Evaluate；停滞事件走同一事件总线主干"
